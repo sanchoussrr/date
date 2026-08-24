@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Марини ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Manrope,sans-serif; color:#fff;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,105,155,.22),transparent 28%),
+    radial-gradient(circle at 85% 80%,rgba(164,86,255,.20),transparent 30%),
+    #0d0b12;
+  overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.card{
+  width:min(680px,100%); padding:34px 28px; border:1px solid rgba(255,255,255,.12);
+  border-radius:32px; background:rgba(20,17,27,.76); backdrop-filter:blur(22px);
+  box-shadow:0 30px 100px rgba(0,0,0,.45); text-align:center; position:relative;
+}
+.photo{
+  width:150px;height:150px;border-radius:50%;object-fit:cover;
+  border:4px solid rgba(255,255,255,.85); box-shadow:0 12px 45px rgba(255,80,140,.3);
+  margin-bottom:20px;
+}
+.photo-placeholder{display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#ff739f,#9b6cff)}
+h1{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,54px);margin:4px 0 12px}
+h2{font-size:27px;margin:0 0 10px}
+p{color:#cfc9d6;line-height:1.6;margin:8px 0}
+.date{display:inline-flex;gap:9px;align-items:center;padding:10px 15px;border:1px solid rgba(255,255,255,.1);border-radius:999px;margin:16px 0 24px;color:#eee}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{
+  border:0;border-radius:16px;padding:15px 22px;font:700 15px Manrope;cursor:pointer;color:#fff;
+  transition:.2s transform,.2s box-shadow,.2s background;
+}
+button:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#ff4f8b,#b65cff);box-shadow:0 12px 30px rgba(255,75,145,.24)}
+.secondary{background:#27232e;border:1px solid rgba(255,255,255,.09)}
+.hidden{display:none!important}
+.screen{animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.options{display:grid;gap:12px;margin:24px 0}
+.option{
+  text-align:left;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;
+  background:rgba(255,255,255,.035);cursor:pointer;transition:.2s;
+}
+.option:hover,.option.selected{border-color:#ff6b9c;background:rgba(255,107,156,.1);transform:translateY(-2px)}
+.option b{display:block;font-size:17px;margin-bottom:4px}.option span{color:#aaa3b0;font-size:13px}
+.back{margin-top:8px}
+.heart{position:fixed;bottom:-30px;font-size:18px;opacity:.55;animation:float 7s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.note{font-size:12px;color:#77717d;margin-top:22px}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<main class="app">
+<section class="card">
+
+  <div id="screen1" class="screen">
+    <!-- Поклади фото Марини поруч із index.html і назви його marina.jpg -->
+    <img id="marinaPhoto" class="photo" src="https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/11012840ebe7f6684dcb9fcbc5880c7a~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=aa99cefc&x-expires=1787734800&x-signature=xv3Bh5L9Psw18rqqDLchR60Uzo8%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my" alt="Марина"
+         onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex'">
+    <div id="photoFallback" class="photo photo-placeholder" style="display:none">❤️</div>
+
+    <div style="color:#ff91b5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Для найкращої дівчини</div>
+    <h1>Марино, підеш зі мною на побачення? ❤️</h1>
+    <p>Я маю одну маленьку пропозицію для тебе.</p>
+    <div class="date">📅 Вівторок, 25 серпня&nbsp;&nbsp; • &nbsp;&nbsp;🕕 18:00</div>
+    <div class="buttons">
+      <button class="primary" onclick="next('screen2')">Так ❤️</button>
+      <button class="secondary" id="noBtn">Ні 🙈</button>
+    </div>
+    <div class="note">P.S. Тут немає неправильних відповідей. Але «Так» мені дуже сподобається 😌</div>
+  </div>
+
+  <div id="screen2" class="screen hidden">
+    <div style="font-size:48px">🥰</div>
+    <h2>Я знав, що ти погодишся ❤️</h2>
+    <p>Тепер найважливіше — обрати, яким буде наше побачення.</p>
+    <div class="options">
+      <div class="option" onclick="choose('Кіно + суші',this)">
+        <b>🎬 Кіно + суші</b><span>Фільм, затишний вечір і щось дуже смачне після.</span>
+      </div>
+      <div class="option" onclick="choose('Вечеря + прогулянка містом',this)">
+        <b>🍽️ Вечеря + прогулянка містом</b><span>Спочатку смачно поїмо, а потім підемо гуляти й говорити про все на світі.</span>
+      </div>
+      <div class="option" onclick="choose('Супер активне побачення',this)">
+        <b>⚡ Супер активне побачення</b><span>Щось максимально активне: багато руху, сміху, емоцій і трохи «а що ми взагалі робимо?» 😭</span>
+      </div>
+    </div>
+    <button class="secondary back" onclick="next('screen1')">← Назад</button>
+  </div>
+
+  <div id="screenDinner" class="screen hidden">
+    <div style="font-size:44px">🍽️</div>
+    <h2>А що хочеться на вечерю?</h2>
+    <p>Обирай усе, що звучить смачно 😌</p>
+    <div class="options">
+      <div class="option" onclick="toggle(this,'🐟 Риба')"><b>🐟 Риба</b><span>Запечена, гриль або щось цікаве.</span></div>
+      <div class="option" onclick="toggle(this,'🍝 Паста')"><b>🍝 Паста</b><span>Кремова, томатна або з улюбленим соусом.</span></div>
+      <div class="option" onclick="toggle(this,'🍣 Суші')"><b>🍣 Суші</b><span>Класика, роли або щось новеньке.</span></div>
+      <div class="option" onclick="toggle(this,'🍕 Піца')"><b>🍕 Піца</b><span>Бо інколи це просто ідеальний варіант.</span></div>
+      <div class="option" onclick="toggle(this,'🥗 Щось легке')"><b>🥗 Щось легке</b><span>Салат, боул або щось свіже.</span></div>
+      <div class="option" onclick="toggle(this,'✨ Обери сам')"><b>✨ Мені байдуже</b><span>Тоді я сам щось придумаю.</span></div>
+    </div>
+    <button class="primary" onclick="finishDinner()">Підтвердити ❤️</button>
+    <button class="secondary back" onclick="next('screen2')">← Назад</button>
+  </div>
+
+  <div id="screen3" class="screen hidden">
+    <div style="font-size:58px">💌</div>
+    <h2>Домовились!</h2>
+    <p id="resultText"></p>
+    <p style="margin-top:18px;color:#fff;font-weight:700">25 серпня о 18:00 — наше побачення ❤️</p>
+    <button class="primary" onclick="sendResult()">Надіслати мені відповідь 💌</button>
+    <div class="note">Кнопка відкриє повідомлення з твоїм вибором. Залишиться лише натиснути «Надіслати».</div>
+  </div>
+
+</section>
+</main>
+
+<script>
+let selectedMain='';
+let dinnerChoices=[];
+
+function next(id){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function choose(name,el){
+  selectedMain=name;
+  if(name==='Вечеря + прогулянка містом'){
+    dinnerChoices=[];
+    document.querySelectorAll('#screenDinner .option').forEach(x=>x.classList.remove('selected'));
+    next('screenDinner');
+    return;
+  }
+  document.getElementById('resultText').textContent='Ти обрала: '+name+'. Я вже придумую всі деталі 😌';
+  next('screen3');
+}
+function toggle(el,name){
+  el.classList.toggle('selected');
+  if(dinnerChoices.includes(name)) dinnerChoices=dinnerChoices.filter(x=>x!==name);
+  else dinnerChoices.push(name);
+}
+function finishDinner(){
+  const food=dinnerChoices.length?dinnerChoices.join(', '):'довірюся твоєму вибору';
+  document.getElementById('resultText').textContent='Ти обрала: вечеря + прогулянка містом. На вечерю: '+food+'.';
+  next('screen3');
+}
+async function sendResult() {
+  const btn = document.querySelector('#screen3 .primary');
+
+  const text =
+    'Марина погодилась на побачення ❤️\n' +
+    '25 серпня о 18:00\n' +
+    'Вибір: ' +
+    document.getElementById('resultText').textContent;
+
+  btn.disabled = true;
+  btn.textContent = 'Надсилаю... 💌';
+
+  try {
+    const response = await fetch(
+      'https://formsubmit.co/ajax/sancous27@gmail.com',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: 'Марина обрала побачення ❤️',
+          message: text
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Помилка відправки');
+    }
+
+    btn.textContent = 'Надіслано ❤️';
+
+    document.querySelector('#screen3 .note').textContent =
+      'Готово! Відповідь уже надіслана ❤️';
+
+  } catch (error) {
+    console.error(error);
+
+    btn.disabled = false;
+    btn.textContent = 'Надіслати мені відповідь 💌';
+
+    document.querySelector('#screen3 .note').textContent =
+      'Не вдалося надіслати відповідь. Перевір інтернет-зʼєднання.';
+  }
+}
+</script>
+</body>
+</html>
